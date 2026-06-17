@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "RC0Zpfzh8x6YrPASkIyyc"
+uri = "file://rc-track-cafe-website.zip"
+type = "unspecified"
+title = "LA RC Hub & Cafe — New Website (index.html + logo)"

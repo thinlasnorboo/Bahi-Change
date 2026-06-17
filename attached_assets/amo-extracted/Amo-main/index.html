@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LA RC Hub & Cafe — RC Racing & Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    :root{
+      --bg:#080808;--card:#111;--card2:#161616;--border:#222;
+      --red:#e01e1e;--red2:#b81515;--gold:#c8941a;--gold2:#f5c540;
+      --fg:#fff;--muted:#888;--muted2:#555;--sans:'Inter',sans-serif;
+      --cond:'Barlow Condensed',sans-serif;
+    }
+    body{font-family:var(--sans);background:var(--bg);color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    a{text-decoration:none;color:inherit}
+    ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--red)}
+    .container{max-width:1160px;margin:0 auto;padding:0 20px}
+
+    /* ── TOP BAR ── */
+    .topbar{background:var(--red);padding:7px 20px;text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#fff}
+
+    /* ── NAVBAR ── */
+    #navbar{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(8,8,8,.97);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
+    #navbar.scrolled{border-color:var(--border)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .nav-logo{display:flex;align-items:center;gap:10px}
+    .nav-logo-img{width:40px;height:40px;border-radius:50%;overflow:hidden;border:1.5px solid var(--red);flex-shrink:0}
+    .nav-logo-img img{width:100%;height:100%;object-fit:cover}
+    .nav-logo-text{font-family:var(--cond);font-size:17px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);line-height:1.1}
+    .nav-logo-text span{color:var(--red)}
+    .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+    .nav-links a{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--fg)}
+    .nav-cta{background:var(--red);color:#fff;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:10px 22px;border:none;cursor:pointer;transition:background .2s}
+    .nav-cta:hover{background:var(--red2)}
+    .ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+    .ham span{display:block;width:24px;height:1.5px;background:var(--fg);transition:.3s}
+    .ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+    .ham.open span:nth-child(2){opacity:0}
+    .ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+    .drawer{display:none;position:fixed;inset:0;z-index:199;background:rgba(8,8,8,.98);flex-direction:column;justify-content:center;padding:40px;gap:32px;opacity:0;pointer-events:none;transition:opacity .3s}
+    .drawer.open{opacity:1;pointer-events:all}
+    .drawer a{font-family:var(--cond);font-size:36px;font-weight:800;text-transform:uppercase;color:var(--muted);transition:color .2s}
+    .drawer a:hover{color:var(--red)}
+    .drawer .d-cta{background:var(--red);color:#fff;padding:16px 32px;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:none;cursor:pointer;display:inline-block;margin-top:8px}
+
+    /* ── HERO ── */
+    #hero{min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--border);padding-top:64px}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0000 0%,#100000 40%,#080808 100%);z-index:0}
+    .hero-bg::after{content:'';position:absolute;inset:0;background:url('logo.jpeg') center/38% no-repeat;opacity:.05}
+    .hero-lines{position:absolute;inset:0;z-index:0;overflow:hidden}
+    .hero-lines::before{content:'';position:absolute;top:-100%;left:60%;width:2px;height:300%;background:linear-gradient(to bottom,transparent,rgba(200,148,26,.18),transparent);transform:rotate(12deg)}
+    .hero-lines::after{content:'';position:absolute;top:-100%;left:70%;width:1px;height:300%;background:linear-gradient(to bottom,transparent,rgba(224,30,30,.12),transparent);transform:rotate(12deg)}
+    .hero-content{position:relative;z-index:2;max-width:780px;padding:60px 0}
+    .hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+    .hero-eyebrow-line{width:36px;height:2px;background:var(--red)}
+    .hero-eyebrow span{font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+    .hero h1{font-family:var(--cond);font-size:clamp(3.8rem,9vw,7.5rem);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;margin-bottom:24px}
+    .hero h1 .r{color:var(--red)}
+    .hero h1 .g{color:var(--gold)}
+    .hero p{font-size:16px;font-weight:300;color:var(--muted);max-width:480px;line-height:1.75;margin-bottom:40px}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:11px;transition:.2s;text-decoration:none}
+    .btn-red{background:var(--red);color:#fff;padding:14px 32px}
+    .btn-red:hover{background:var(--red2)}
+    .btn-gold{background:var(--gold);color:#000;padding:14px 32px}
+    .btn-gold:hover{background:var(--gold2)}
+    .btn-outline{background:transparent;color:var(--fg);border:1px solid var(--border);padding:14px 32px}
+    .btn-outline:hover{border-color:var(--red);color:var(--red)}
+    .btn-full{width:100%;justify-content:center}
+    .btn-lg{padding:16px 40px;font-size:12px}
+    .hero-badge{position:absolute;right:0;top:50%;transform:translateY(-50%);display:none}
+
+    /* ── STATS BAR ── */
+    .stats-bar{background:var(--red);padding:16px 0}
+    .stats-bar-inner{display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:12px}
+    .sstat{text-align:center;padding:4px 20px}
+    .sstat-num{font-family:var(--cond);font-size:2rem;font-weight:900;color:#fff;display:block;line-height:1}
+    .sstat-lbl{font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:3px}
+
+    /* ── SECTION LABEL ── */
+    .slabel{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+    .slabel-line{width:24px;height:2px;background:var(--red)}
+    .slabel span{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+    .sh2{font-family:var(--cond);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;text-transform:uppercase;line-height:1;margin-bottom:16px}
+    .sh2 .r{color:var(--red)}
+    .sh2 .g{color:var(--gold)}
+    .sec-desc{font-size:15px;font-weight:300;color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:40px}
+
+    /* ── TRACK BOOKING ── */
+    #booking{padding:90px 0;background:var(--card);border-top:1px solid var(--border)}
+    .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+    .booking-info h3{font-family:var(--cond);font-size:1.5rem;font-weight:800;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+    .booking-info ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+    .booking-info ul li{display:flex;align-items:flex-start;gap:12px;font-size:14px;font-weight:300;color:var(--muted);line-height:1.6}
+    .booking-info ul li::before{content:'→';color:var(--red);font-weight:700;flex-shrink:0;margin-top:1px}
+    .booking-info .price-tag{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:12px 20px;border:1px solid var(--gold);background:rgba(200,148,26,.08)}
+    .booking-info .price-tag span{font-family:var(--cond);font-size:1.6rem;font-weight:900;color:var(--gold)}
+    .booking-info .price-tag small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+
+    /* ── FORM ── */
+    .form-box{background:var(--card2);border:1px solid var(--border);border-top:3px solid var(--red)}
+    .form-box-head{padding:20px 24px;border-bottom:1px solid var(--border)}
+    .form-box-head h3{font-family:var(--cond);font-size:1.3rem;font-weight:800;text-transform:uppercase;color:var(--fg)}
+    .form-box-body{padding:24px}
+    .fg{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+    .fg label{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+    .fg input,.fg select,.fg textarea{background:var(--bg);border:1px solid var(--border);color:var(--fg);font-family:var(--sans);font-size:13px;padding:12px 14px;outline:none;transition:border-color .2s;border-radius:0;-webkit-appearance:none;height:44px}
+    .fg textarea{height:auto;min-height:90px;resize:none}
+    .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--red)}
+    .fg input::placeholder,.fg textarea::placeholder{color:var(--muted2)}
+    .fg select option{background:var(--card)}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-success{display:none;text-align:center;padding:48px 24px}
+    .form-success.show{display:block}
+    .form-success .icon{width:64px;height:64px;border:1.5px solid var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:var(--red)}
+    .form-success h3{font-family:var(--cond);font-size:1.8rem;font-weight:900;text-transform:uppercase;color:var(--fg);margin-bottom:10px}
+    .form-success p{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:24px}
+
+    /* ── SHOP ── */
+    #shop{padding:90px 0;background:var(--bg);border-top:1px solid var(--border)}
+    .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:40px}
+    .product-card{background:var(--card);cursor:pointer;transition:background .2s;position:relative;display:flex;flex-direction:column}
+    .product-card:hover{background:var(--card2)}
+    .product-img{aspect-ratio:4/3;background:var(--card2);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;border-bottom:1px solid var(--border)}
+    .product-img-inner{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+    .product-icon{font-size:3rem;line-height:1}
+    .product-img-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+    .product-body{padding:20px}
+    .product-cat{font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+    .product-name{font-family:var(--cond);font-size:1.25rem;font-weight:800;text-transform:uppercase;color:var(--fg);margin-bottom:8px;line-height:1.15}
+    .product-desc{font-size:12px;font-weight:300;color:var(--muted);line-height:1.65;margin-bottom:16px;flex:1}
+    .product-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border);margin-top:auto}
+    .product-price{font-family:var(--cond);font-size:1.5rem;font-weight:900;color:var(--gold)}
+    .product-buy{background:var(--red);color:#fff;border:none;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;cursor:pointer;transition:background .2s}
+    .product-buy:hover{background:var(--red2)}
+    .product-badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#000;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:4px 10px}
+
+    /* ── CHECKOUT MODAL ── */
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.9);backdrop-filter:blur(8px);overflow-y:auto;padding:24px}
+    .modal-overlay.show{display:flex;align-items:flex-start;justify-content:center}
+    .modal-box{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--red);width:100%;max-width:620px;margin:auto;position:relative}
+    .modal-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+    .modal-head h3{font-family:var(--cond);font-size:1.3rem;font-weight:900;text-transform:uppercase;color:var(--fg)}
+    .modal-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:24px;line-height:1;padding:4px;transition:color .2s}
+    .modal-close:hover{color:var(--red)}
+    .modal-body{padding:24px}
+    .modal-product-strip{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--bg);border:1px solid var(--border);margin-bottom:24px}
+    .modal-product-icon{font-size:2rem;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--card2);flex-shrink:0}
+    .modal-product-name{font-family:var(--cond);font-size:1.1rem;font-weight:800;text-transform:uppercase;color:var(--fg)}
+    .modal-product-price{font-size:1rem;font-weight:700;color:var(--gold)}
+    .section-divider{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);padding:10px 0 14px;border-bottom:1px solid var(--border);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .section-divider::before{content:'';width:18px;height:2px;background:var(--gold)}
+    .upi-box{background:var(--bg);border:1px solid var(--border);border-left:3px solid var(--gold);padding:18px;margin-bottom:20px}
+    .upi-box h4{font-family:var(--cond);font-size:1rem;font-weight:800;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+    .upi-id{font-size:1.2rem;font-weight:700;font-family:monospace;color:var(--fg);letter-spacing:.06em;background:var(--card2);padding:10px 14px;display:inline-block;margin-bottom:10px;border:1px solid var(--border)}
+    .upi-steps{font-size:12px;color:var(--muted);line-height:1.8}
+    .upi-steps b{color:var(--fg)}
+    .upload-box{border:1.5px dashed var(--border);padding:28px;text-align:center;cursor:pointer;transition:border-color .2s;position:relative;background:var(--bg)}
+    .upload-box:hover,.upload-box.has-file{border-color:var(--gold)}
+    .upload-box input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+    .upload-icon{font-size:2rem;margin-bottom:10px;display:block}
+    .upload-text{font-size:12px;color:var(--muted);line-height:1.6}
+    .upload-text strong{color:var(--gold);display:block;font-size:13px;margin-bottom:4px}
+    .upload-preview{max-width:100%;max-height:180px;margin-top:12px;border:1px solid var(--border);display:none}
+    .checkout-success{display:none;text-align:center;padding:48px 24px}
+    .checkout-success.show{display:block}
+
+    /* ── MENU ── */
+    #menu{padding:90px 0;background:var(--card);border-top:1px solid var(--border)}
+    .menu-tabs{display:flex;gap:0;overflow-x:auto;margin-bottom:36px;border-bottom:1px solid var(--border)}
+    .menu-tab{background:none;border:none;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:13px 22px;cursor:pointer;border-bottom:2px solid transparent;transition:.2s;white-space:nowrap}
+    .menu-tab.active{color:var(--red);border-color:var(--red)}
+    .menu-panel{display:none}
+    .menu-panel.active{display:block}
+    .menu-items{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border)}
+    .menu-item{padding:18px 20px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);display:flex;flex-direction:column;gap:6px;transition:background .2s}
+    .menu-item:hover{background:var(--card2)}
+    .menu-item:nth-child(even){border-right:none}
+    .menu-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+    .menu-item-name{font-family:var(--cond);font-size:1.05rem;font-weight:700;text-transform:uppercase;color:var(--fg);line-height:1.2}
+    .menu-item-price{font-family:var(--cond);font-size:1.1rem;font-weight:900;color:var(--gold);white-space:nowrap;flex-shrink:0}
+    .menu-item-desc{font-size:12px;font-weight:300;color:var(--muted);line-height:1.6}
+    .menu-featured{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block;margin-right:6px;flex-shrink:0;margin-top:4px}
+
+    /* ── CONTACT ── */
+    #contact{padding:90px 0;background:var(--bg);border-top:1px solid var(--border)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:40px}
+    .contact-block{margin-bottom:32px}
+    .contact-block h4{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+    .contact-block h4::before{content:'';width:16px;height:1.5px;background:var(--gold)}
+    .contact-block p,.contact-block a{font-size:15px;color:var(--muted);line-height:1.7;display:block;transition:color .2s}
+    .contact-block a:hover{color:var(--red)}
+    .contact-badge{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid var(--border);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:6px 6px 0 0;transition:.2s}
+    .contact-badge:hover{border-color:var(--red);color:var(--red)}
+    .hours-table{width:100%;border-collapse:collapse}
+    .hours-table tr{border-bottom:1px solid var(--border)}
+    .hours-table tr:last-child{border-bottom:none}
+    .hours-table td{padding:9px 0;font-size:14px;font-weight:300;color:var(--muted)}
+    .hours-table td:last-child{text-align:right;font-family:monospace;color:var(--fg);font-size:13px}
+
+    /* ── CTA BANNER ── */
+    .cta-banner{background:var(--red);padding:60px 0;text-align:center;position:relative;overflow:hidden}
+    .cta-banner::before{content:'';position:absolute;inset:0;background:url('logo.jpeg') center/30% no-repeat;opacity:.06}
+    .cta-banner-inner{position:relative;z-index:1}
+    .cta-banner h2{font-family:var(--cond);font-size:clamp(2rem,5vw,3.2rem);font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:14px}
+    .cta-banner p{font-size:15px;font-weight:300;color:rgba(255,255,255,.75);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
+
+    /* ── FOOTER ── */
+    footer{background:#050505;border-top:1px solid var(--border);padding:56px 0 28px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px}
+    .foot-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .foot-logo-img{width:36px;height:36px;border-radius:50%;overflow:hidden;border:1.5px solid var(--red)}
+    .foot-logo-img img{width:100%;height:100%;object-fit:cover}
+    .foot-logo-text{font-family:var(--cond);font-size:16px;font-weight:900;text-transform:uppercase;color:var(--fg)}
+    .foot-logo-text span{color:var(--red)}
+    footer p{font-size:13px;color:var(--muted);line-height:1.8;max-width:280px}
+    .footer-col h4{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--fg);margin-bottom:18px}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+    .footer-col ul a{font-size:13px;color:var(--muted);transition:color .2s}
+    .footer-col ul a:hover{color:var(--red)}
+    .footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .footer-bottom p{font-size:11px;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;max-width:none}
+    .footer-gold{color:var(--gold);font-family:var(--cond);font-weight:800}
+
+    /* ── WHATSAPP FAB ── */
+    .wa-fab{position:fixed;bottom:24px;right:20px;z-index:300;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);cursor:pointer;transition:transform .2s,box-shadow .2s;text-decoration:none}
+    .wa-fab:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,.55)}
+    .wa-fab svg{width:28px;height:28px;fill:#fff}
+    .wa-tooltip{position:absolute;right:68px;background:#111;color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;white-space:nowrap;padding:6px 12px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s}
+    .wa-fab:hover .wa-tooltip{opacity:1}
+
+    /* ── FADE UP ── */
+    .fu{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+    .fu.in{opacity:1;transform:translateY(0)}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px){
+      .products-grid{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:768px){
+      .nav-links,.nav-cta{display:none}
+      .ham{display:flex}
+      .drawer{display:flex}
+      .booking-grid{grid-template-columns:1fr}
+      .products-grid{grid-template-columns:1fr 1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+      .frow{grid-template-columns:1fr}
+      .menu-items{grid-template-columns:1fr}
+      .menu-item{border-right:none}
+      .menu-item:nth-child(even){border-right:none}
+    }
+    @media(max-width:520px){
+      .products-grid{grid-template-columns:1fr}
+      .hero h1{font-size:3.2rem}
+      .stats-bar-inner{gap:0}
+      .sstat{padding:4px 12px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<div class="topbar">🏁 Now Open — Track Sessions &amp; Artisan Coffee &nbsp;|&nbsp; Call +91 88250 42800</div>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar" style="top:36px">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-img"><img src="logo.jpeg" alt="LA RC Hub"/></div>
+        <div class="nav-logo-text">LA RC <span>Hub</span> &amp; Cafe</div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#booking">Track</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Track</button>
+      <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── MOBILE DRAWER ── -->
+<div class="drawer" id="drawer">
+  <a href="#hero"    onclick="cD()">Home</a>
+  <a href="#booking" onclick="cD()">Track Booking</a>
+  <a href="#shop"    onclick="cD()">Shop</a>
+  <a href="#menu"    onclick="cD()">Menu</a>
+  <a href="#contact" onclick="cD()">Contact</a>
+  <button class="d-cta" onclick="cD();document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Track Now</button>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>LA RC Hub &amp; Cafe — Est. 2026</span>
+      </div>
+      <h1>RACE.<br><span class="r">CONQUER.</span><br><span class="g">COFFEE.</span></h1>
+      <p>Premium RC racing tracks, expert coaching &amp; artisan coffee — all under one roof. India's finest RC motorsport destination.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn btn-red btn-lg">🏁 Book Track Time</a>
+        <a href="#shop" class="btn btn-gold btn-lg">🛒 Shop RC Gear</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="sstat"><span class="sstat-num" data-t="12">0</span><div class="sstat-lbl">Pro Tracks</div></div>
+    <div class="sstat"><span class="sstat-num" data-t="5000" data-s="+">0</span><div class="sstat-lbl">Members</div></div>
+    <div class="sstat"><span class="sstat-num" data-t="47">0</span><div class="sstat-lbl">Coffee Varieties</div></div>
+    <div class="sstat"><span class="sstat-num" data-t="6">0</span><div class="sstat-lbl">Years Running</div></div>
+  </div>
+</div>
+
+<!-- ── TRACK BOOKING ── -->
+<section id="booking">
+  <div class="container">
+    <div class="fu">
+      <div class="slabel"><div class="slabel-line"></div><span>Reserve Your Slot</span></div>
+      <h2 class="sh2">TRACK <span class="r">BOOKING</span></h2>
+    </div>
+    <div class="booking-grid">
+      <!-- Info -->
+      <div class="booking-info fu">
+        <h3>What You Get</h3>
+        <ul>
+          <li>Access to championship-grade RC circuit with telemetry timing</li>
+          <li>Choice of beginner, intermediate, or pro track layout</li>
+          <li>Professional RC cars available for rental</li>
+          <li>Expert coaching available on request</li>
+          <li>Complimentary coffee for all track bookings</li>
+          <li>VIP pit area with viewing deck</li>
+        </ul>
+        <div class="price-tag">
+          <span>₹500</span>
+          <small>/ 30 min session onwards</small>
+        </div>
+        <div style="margin-top:20px;padding:16px;background:rgba(37,211,102,.06);border:1px solid rgba(37,211,102,.2)">
+          <p style="font-size:13px;color:#888;line-height:1.7">
+            <strong style="color:#25D366;font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px">📱 WhatsApp Booking</strong>
+            Fill the form — your booking request will be sent instantly to WhatsApp for confirmation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="fu">
+        <div class="form-box" id="bookingBox">
+          <div class="form-box-head">
+            <h3>🏁 Book Track Time</h3>
+          </div>
+          <div id="bookingSuccessMsg" class="form-success">
+            <div class="icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Booking Sent!</h3>
+            <p>Your booking request has been sent via WhatsApp. We will confirm your slot shortly.</p>
+            <button onclick="resetBooking()" class="btn btn-outline btn-full">Make Another Booking</button>
+          </div>
+          <div class="form-box-body" id="bookingForm">
+            <div class="fg">
+              <label>Full Name *</label>
+              <input type="text" id="b_name" placeholder="Enter your full name" required/>
+            </div>
+            <div class="fg">
+              <label>Mobile Number *</label>
+              <input type="tel" id="b_mobile" placeholder="+91 XXXXX XXXXX" required/>
+            </div>
+            <div class="fg">
+              <label>Booking Date *</label>
+              <input type="date" id="b_date" required/>
+            </div>
+            <div class="frow">
+              <div class="fg">
+                <label>Number of Persons</label>
+                <select id="b_persons" style="height:44px">
+                  <option value="">Select</option>
+                  <option>1 Person</option><option>2 Persons</option><option>3 Persons</option>
+                  <option>4 Persons</option><option>5+ Persons</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label>Experience</label>
+                <select id="b_exp" style="height:44px">
+                  <option value="">Select</option>
+                  <option>Beginner</option><option>Intermediate</option>
+                  <option>Pro</option><option>Private Event</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg">
+              <label>Message / Notes (Optional)</label>
+              <textarea id="b_msg" placeholder="Any special requests or questions..."></textarea>
+            </div>
+            <button onclick="submitBooking()" class="btn btn-red btn-full btn-lg" style="margin-top:4px">
+              🏁 BOOK NOW — Send via WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SHOP ── -->
+<section id="shop">
+  <div class="container">
+    <div class="fu">
+      <div class="slabel"><div class="slabel-line"></div><span>RC Gear &amp; Merchandise</span></div>
+      <h2 class="sh2">RC <span class="r">SHOP</span></h2>
+      <p class="sec-desc">Premium RC cars, accessories &amp; LA RC Hub merchandise. Order online — delivered to your door.</p>
+    </div>
+    <div class="products-grid fu">
+
+      <div class="product-card" onclick="openCheckout('RC Car Starter Kit','₹2,499','🚗','Beginner')">
+        <div class="product-img">
+          <div class="product-img-inner">
+            <span class="product-icon">🚗</span>
+            <span class="product-img-label">RC Car</span>
+          </div>
+          <div class="product-badge">Best Seller</div>
+        </div>
+        <div class="product-body" style="display:flex;flex-direction:column;flex:1">
+          <div class="product-cat">RC Cars</div>
+          <div class="product-name">Starter Kit</div>
+          <div class="product-desc">Complete beginner RC car kit with remote controller, charger &amp; spare parts. Ready to race out of the box.</div>
+          <div class="product-footer">
+            <div class="product-price">₹2,499</div>
+            <button class="product-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openCheckout('Pro Racing RC Car','₹5,999','🏎️','Pro')">
+        <div class="product-img">
+          <div class="product-img-inner">
+            <span class="product-icon">🏎️</span>
+            <span class="product-img-label">Pro RC Car</span>
+          </div>
+          <div class="product-badge" style="background:var(--red);color:#fff">Pro</div>
+        </div>
+        <div class="product-body" style="display:flex;flex-direction:column;flex:1">
+          <div class="product-cat">RC Cars</div>
+          <div class="product-name">Pro Racing Car</div>
+          <div class="product-desc">High-performance brushless motor, 60km/h top speed, metal chassis. Championship-grade racing machine.</div>
+          <div class="product-footer">
+            <div class="product-price">₹5,999</div>
+            <button class="product-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openCheckout('Track Day Pass (Full Day)','₹999','🎫','Pass')">
+        <div class="product-img">
+          <div class="product-img-inner">
+            <span class="product-icon">🎫</span>
+            <span class="product-img-label">Day Pass</span>
+          </div>
+        </div>
+        <div class="product-body" style="display:flex;flex-direction:column;flex:1">
+          <div class="product-cat">Track Passes</div>
+          <div class="product-name">Full Day Pass</div>
+          <div class="product-desc">Unlimited track time for a full day. Includes complimentary coffee &amp; pit area access.</div>
+          <div class="product-footer">
+            <div class="product-price">₹999</div>
+            <button class="product-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openCheckout('LA RC Hub T-Shirt','₹599','👕','Merch')">
+        <div class="product-img">
+          <div class="product-img-inner">
+            <span class="product-icon">👕</span>
+            <span class="product-img-label">Merch</span>
+          </div>
+        </div>
+        <div class="product-body" style="display:flex;flex-direction:column;flex:1">
+          <div class="product-cat">Merchandise</div>
+          <div class="product-name">LA RC Hub T-Shirt</div>
+          <div class="product-desc">Premium quality cotton T-shirt with LA RC Hub &amp; Cafe branding. Available in S/M/L/XL.</div>
+          <div class="product-footer">
+            <div class="product-price">₹599</div>
+            <button class="product-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openCheckout('RC Battery Pack (3S LiPo)','₹1,299','🔋','Accessory')">
+        <div class="product-img">
+          <div class="product-img-inner">
+            <span class="product-icon">🔋</span>
+            <span class="product-img-label">Battery</span>
+          </div>
+        </div>
+        <div class="product-body" style="display:flex;flex-direction:column;flex:1">
+          <div class="product-cat">Accessories</div>
+          <div class="product-name">3S LiPo Battery</div>
+          <div class="product-desc">High-capacity 5000mAh 3S LiPo battery pack. Compatible with most 1:10 scale RC cars.</div>
+          <div class="product-footer">
+            <div class="product-price">₹1,299</div>
+            <button class="product-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openCheckout('Pro Racing Controller','₹3,499','🕹️','Controller')">
+        <div class="product-img">
+          <div class="product-img-inner">
+            <span class="product-icon">🕹️</span>
+            <span class="product-img-label">Controller</span>
+          </div>
+        </div>
+        <div class="product-body" style="display:flex;flex-direction:column;flex:1">
+          <div class="product-cat">Accessories</div>
+          <div class="product-name">Pro Controller</div>
+          <div class="product-desc">2.4GHz precision controller with adjustable sensitivity, ergonomic grip &amp; 300m range.</div>
+          <div class="product-footer">
+            <div class="product-price">₹3,499</div>
+            <button class="product-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CHECKOUT MODAL ── -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🛒 Checkout</h3>
+      <button class="modal-close" onclick="closeCheckout()">×</button>
+    </div>
+    <div class="modal-body">
+
+      <div id="checkoutSuccess" class="checkout-success">
+        <div class="icon" style="width:64px;height:64px;border:1.5px solid #25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:#25D366;font-size:28px">✓</div>
+        <h3 style="font-family:var(--cond);font-size:1.8rem;font-weight:900;text-transform:uppercase;color:var(--fg);margin-bottom:10px">Order Placed!</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:24px">Your order has been sent via WhatsApp. We will confirm delivery details shortly.</p>
+        <button onclick="closeCheckout()" class="btn btn-outline btn-full">Continue Shopping</button>
+      </div>
+
+      <div id="checkoutForm">
+        <!-- Product strip -->
+        <div class="modal-product-strip">
+          <div class="modal-product-icon" id="m_icon">🚗</div>
+          <div>
+            <div class="modal-product-name" id="m_name">Product Name</div>
+            <div class="modal-product-price" id="m_price">₹0</div>
+          </div>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="section-divider">Customer Details</div>
+        <div class="fg"><label>Full Name *</label><input type="text" id="c_name" placeholder="Your full name" required/></div>
+        <div class="fg"><label>Mobile Number *</label><input type="tel" id="c_mobile" placeholder="+91 XXXXX XXXXX" required/></div>
+        <div class="frow">
+          <div class="fg"><label>Village / City *</label><input type="text" id="c_city" placeholder="Your city/village" required/></div>
+          <div class="fg"><label>State *</label><input type="text" id="c_state" placeholder="State" required/></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>PIN Code *</label><input type="text" id="c_pin" placeholder="PIN Code" maxlength="6" required/></div>
+          <div class="fg"><label>Landmark (Optional)</label><input type="text" id="c_landmark" placeholder="Near..."/></div>
+        </div>
+        <div class="fg"><label>Full Address *</label><textarea id="c_address" placeholder="House no, street, area..." required></textarea></div>
+
+        <!-- Payment -->
+        <div class="section-divider" style="margin-top:8px">Payment via UPI / Google Pay</div>
+        <div class="upi-box">
+          <h4>💳 Pay via UPI / Google Pay</h4>
+          <div>UPI ID:</div>
+          <div class="upi-id">larc@upi</div>
+          <div class="upi-steps">
+            <b>Steps:</b><br/>
+            1. Open Google Pay / PhonePe / Paytm<br/>
+            2. Send payment to UPI ID: <b>larc@upi</b><br/>
+            3. Take a screenshot of the payment confirmation<br/>
+            4. Upload the screenshot below &amp; submit your order
+          </div>
+        </div>
+
+        <!-- Screenshot Upload -->
+        <div class="fg">
+          <label>Payment Screenshot *</label>
+          <div class="upload-box" id="uploadBox">
+            <input type="file" id="c_screenshot" accept="image/*" onchange="previewScreenshot(this)"/>
+            <span class="upload-icon">📸</span>
+            <div class="upload-text">
+              <strong>Tap to upload payment screenshot</strong>
+              JPG, PNG supported
+            </div>
+            <img id="screenshotPreview" class="upload-preview" alt="Payment screenshot"/>
+          </div>
+        </div>
+
+        <button onclick="submitOrder()" class="btn btn-red btn-full btn-lg" style="margin-top:8px">
+          📦 SUBMIT ORDER — Confirm via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CTA BANNER ── -->
+<div class="cta-banner fu">
+  <div class="cta-banner-inner">
+    <h2>READY TO RACE?</h2>
+    <p>Secure your track time or grab RC gear online. Fast confirmation via WhatsApp.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="#booking" class="btn btn-full" style="background:#fff;color:var(--red);padding:16px 40px;font-size:12px;max-width:220px">🏁 Book Track</a>
+      <a href="#shop" class="btn btn-full" style="background:var(--gold);color:#000;padding:16px 40px;font-size:12px;max-width:220px">🛒 Visit Shop</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── MENU ── -->
+<section id="menu">
+  <div class="container">
+    <div class="fu">
+      <div class="slabel"><div class="slabel-line"></div><span>The Café</span></div>
+      <h2 class="sh2">ARTISAN <span class="g">MENU</span></h2>
+      <p class="sec-desc">Specialty coffee, cold brews &amp; gourmet food — all priced in ₹.</p>
+    </div>
+    <div class="menu-tabs fu">
+      <button class="menu-tab active" onclick="switchTab('espresso',this)">Espresso</button>
+      <button class="menu-tab" onclick="switchTab('filter',this)">Filter Coffee</button>
+      <button class="menu-tab" onclick="switchTab('cold',this)">Cold Drinks</button>
+      <button class="menu-tab" onclick="switchTab('specialty',this)">Specialty</button>
+      <button class="menu-tab" onclick="switchTab('food',this)">Food</button>
+    </div>
+
+    <div id="tab-espresso" class="menu-panel active fu">
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span style="display:flex;align-items:flex-start;gap:6px"><span class="menu-featured"></span><span class="menu-item-name">Signature Espresso</span></span><span class="menu-item-price">₹320</span></div><div class="menu-item-desc">House-blend double shot — rich, syrupy, with a hazelnut finish.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Flat White</span><span class="menu-item-price">₹380</span></div><div class="menu-item-desc">Silky microfoam over a double ristretto. Precision in every pour.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Macchiato</span><span class="menu-item-price">₹350</span></div><div class="menu-item-desc">Bold espresso marked with finest steamed milk.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Cortado</span><span class="menu-item-price">₹350</span></div><div class="menu-item-desc">Equal parts espresso and warm milk — balanced, smooth, confident.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Long Black</span><span class="menu-item-price">₹320</span></div><div class="menu-item-desc">Hot water over double espresso. The purist's choice.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Cappuccino</span><span class="menu-item-price">₹360</span></div><div class="menu-item-desc">Classic Italian espresso with velvety steamed milk foam.</div></div>
+      </div>
+    </div>
+
+    <div id="tab-filter" class="menu-panel fu">
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span style="display:flex;align-items:flex-start;gap:6px"><span class="menu-featured"></span><span class="menu-item-name">Ethiopian Pour-Over</span></span><span class="menu-item-price">₹520</span></div><div class="menu-item-desc">Yirgacheffe single origin — jasmine, blueberry, lemon zest.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Colombian V60</span><span class="menu-item-price">₹490</span></div><div class="menu-item-desc">Huila region — chocolate, caramel, stone-fruit sweetness.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Kenyan Chemex</span><span class="menu-item-price">₹510</span></div><div class="menu-item-desc">Nyeri highlands — blackcurrant and grapefruit brightness.</div></div>
+      </div>
+    </div>
+
+    <div id="tab-cold" class="menu-panel fu">
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span style="display:flex;align-items:flex-start;gap:6px"><span class="menu-featured"></span><span class="menu-item-name">Cold Brew Reserve</span></span><span class="menu-item-price">₹440</span></div><div class="menu-item-desc">18-hour cold steeped, served over a single large ice sphere.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Nitro Float</span><span class="menu-item-price">₹490</span></div><div class="menu-item-desc">Nitrogen-infused cold brew with salted caramel cream.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Iced Matcha Latte</span><span class="menu-item-price">₹410</span></div><div class="menu-item-desc">Ceremonial-grade Japanese matcha with oat milk and honey.</div></div>
+      </div>
+    </div>
+
+    <div id="tab-specialty" class="menu-panel fu">
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span style="display:flex;align-items:flex-start;gap:6px"><span class="menu-featured"></span><span class="menu-item-name">RC Racer</span></span><span class="menu-item-price">₹560</span></div><div class="menu-item-desc">Espresso, dark chocolate, smoked salt &amp; orange peel. Named after our fastest lap.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span style="display:flex;align-items:flex-start;gap:6px"><span class="menu-featured"></span><span class="menu-item-name">The Podium</span></span><span class="menu-item-price">₹600</span></div><div class="menu-item-desc">Triple shot, salted caramel &amp; gold-dusted foam. A champion's reward.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Track Day Tonic</span><span class="menu-item-price">₹530</span></div><div class="menu-item-desc">Chilled espresso over elderflower tonic and yuzu. Unexpectedly brilliant.</div></div>
+      </div>
+    </div>
+
+    <div id="tab-food" class="menu-panel fu">
+      <div class="menu-items">
+        <div class="menu-item"><div class="menu-item-top"><span style="display:flex;align-items:flex-start;gap:6px"><span class="menu-featured"></span><span class="menu-item-name">Truffle Mushroom Toast</span></span><span class="menu-item-price">₹790</span></div><div class="menu-item-desc">Toasted sourdough, whipped ricotta, black truffle &amp; micro herbs.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Smoked Salmon Bagel</span><span class="menu-item-price">₹870</span></div><div class="menu-item-desc">House-cured salmon, dill cream cheese, capers &amp; red onion.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span style="display:flex;align-items:flex-start;gap:6px"><span class="menu-featured"></span><span class="menu-item-name">Wagyu Beef Slider</span></span><span class="menu-item-price">₹1,100</span></div><div class="menu-item-desc">Trio of Wagyu mini burgers with caramelised onion &amp; aged cheddar.</div></div>
+        <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name" style="padding-left:18px">Dark Chocolate Fondant</span><span class="menu-item-price">₹750</span></div><div class="menu-item-desc">Warm valrhona chocolate fondant with Madagascar vanilla ice cream.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="fu">
+      <div class="slabel"><div class="slabel-line"></div><span>Find Us</span></div>
+      <h2 class="sh2">CONTACT <span class="r">&amp;</span> <span class="g">HOURS</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="fu">
+        <div class="contact-block">
+          <h4>Call / WhatsApp</h4>
+          <a href="tel:+918825042800" style="font-size:1.5rem;font-family:var(--cond);font-weight:900;color:var(--fg)">+91 88250 42800</a>
+        </div>
+        <div class="contact-block">
+          <h4>Follow Us</h4>
+          <a href="https://www.instagram.com/la_rc_cafe?igsh=dmYyZGlveTR0MDRi" target="_blank" rel="noopener" style="color:var(--muted)">@la_rc_cafe on Instagram</a>
+        </div>
+        <div class="contact-block">
+          <h4>Location</h4>
+          <a href="https://maps.app.goo.gl/Ax5oZPLmYdmaUmk56?g_st=ic" target="_blank" rel="noopener" style="color:var(--muted)">View on Google Maps →</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+          <a href="https://wa.me/918825042800" target="_blank" class="contact-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://www.instagram.com/la_rc_cafe?igsh=dmYyZGlveTR0MDRi" target="_blank" class="contact-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Instagram
+          </a>
+          <a href="https://maps.app.goo.gl/Ax5oZPLmYdmaUmk56?g_st=ic" target="_blank" class="contact-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Directions
+          </a>
+        </div>
+      </div>
+      <div class="fu">
+        <div class="contact-block">
+          <h4>Opening Hours</h4>
+          <table class="hours-table">
+            <tr><td>Monday – Thursday</td><td>10:00 – 22:00</td></tr>
+            <tr><td>Friday – Saturday</td><td>09:00 – 00:00</td></tr>
+            <tr><td>Sunday</td><td>09:00 – 22:00</td></tr>
+          </table>
+        </div>
+        <!-- Quick WhatsApp contact form -->
+        <div class="contact-block" style="margin-top:8px">
+          <h4>Quick Message</h4>
+          <div class="form-box">
+            <div class="form-box-body" style="padding:18px">
+              <div class="fg"><label>Your Name</label><input type="text" id="qm_name" placeholder="Full name"/></div>
+              <div class="fg"><label>Message</label><textarea id="qm_msg" placeholder="Your question..." style="min-height:72px"></textarea></div>
+              <button onclick="sendQuickMsg()" class="btn btn-red btn-full" style="padding:12px 24px;margin-top:4px">Send via WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="foot-logo">
+          <div class="foot-logo-img"><img src="logo.jpeg" alt="LA RC Hub"/></div>
+          <div class="foot-logo-text">LA RC <span>Hub</span> &amp; Cafe</div>
+        </div>
+        <p>The region's premier RC racing venue &amp; artisan café. Where motorsport precision meets specialty coffee culture.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#booking">Track Booking</a></li>
+          <li><a href="#shop">RC Shop</a></li>
+          <li><a href="#menu">Café Menu</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+918825042800">+91 88250 42800</a></li>
+          <li><a href="https://www.instagram.com/la_rc_cafe?igsh=dmYyZGlveTR0MDRi" target="_blank">@la_rc_cafe</a></li>
+          <li><a href="https://maps.app.goo.gl/Ax5oZPLmYdmaUmk56?g_st=ic" target="_blank">Get Directions</a></li>
+          <li><a href="https://wa.me/918825042800" target="_blank">WhatsApp Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 <span class="footer-gold">LA RC Hub &amp; Cafe</span>. All rights reserved.</p>
+      <p>Est. 2026</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FAB ── -->
+<a href="https://wa.me/918825042800" target="_blank" class="wa-fab" aria-label="Chat on WhatsApp">
+  <div class="wa-tooltip">Chat on WhatsApp</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  /* ── TOPBAR + NAVBAR ── */
+  const topbarH = document.querySelector('.topbar').offsetHeight;
+  const nav = document.getElementById('navbar');
+  nav.style.top = topbarH + 'px';
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', scrollY > 40);
+    if (scrollY > 60) document.querySelector('.topbar').style.marginTop = '-' + topbarH + 'px';
+    else document.querySelector('.topbar').style.marginTop = '0';
+  }, {passive:true});
+
+  /* ── HAMBURGER ── */
+  const ham = document.getElementById('ham'), drw = document.getElementById('drawer');
+  ham.addEventListener('click', () => { ham.classList.toggle('open'); drw.classList.toggle('open'); document.body.style.overflow = drw.classList.contains('open') ? 'hidden' : ''; });
+  function cD() { ham.classList.remove('open'); drw.classList.remove('open'); document.body.style.overflow = ''; }
+
+  /* ── ACTIVE NAV ── */
+  document.querySelectorAll('section[id]').forEach(s => {
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }), {threshold:.35}).observe(s);
+  });
+
+  /* ── COUNTER ANIM ── */
+  const cObs = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.t, suf = el.dataset.s || '', dur = 1800;
+    let ts = null;
+    (function step(t) { if (!ts) ts = t; const p = Math.min((t-ts)/dur,1), v = Math.floor((1-Math.pow(1-p,3))*end); el.textContent = (end>=1000 ? Math.floor(v/1000)+'K' : v) + suf; if(p<1) requestAnimationFrame(step); else el.textContent = (end>=1000 ? Math.floor(end/1000)+'K' : end)+suf; })(0); // start via rAF
+    requestAnimationFrame(t => { ts=null; (function step(t2){ if(!ts)ts=t2; const p=Math.min((t2-ts)/dur,1),v=Math.floor((1-Math.pow(1-p,3))*end); el.textContent=(end>=1000?Math.floor(v/1000)+'K':v)+suf; if(p<1)requestAnimationFrame(step); else el.textContent=(end>=1000?Math.floor(end/1000)+'K':end)+suf; })(t); });
+    cObs.unobserve(el);
+  }), {threshold:.6});
+  document.querySelectorAll('.sstat-num[data-t]').forEach(el => cObs.observe(el));
+
+  /* ── FADE UP ── */
+  const fuObs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){e.target.classList.add('in');fuObs.unobserve(e.target);} }), {threshold:.07,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.fu').forEach(el => fuObs.observe(el));
+
+  /* ── SMOOTH SCROLL ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});} }));
+
+  /* ── MENU TABS ── */
+  function switchTab(id, btn) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  /* ── BOOKING → WHATSAPP ── */
+  function submitBooking() {
+    const name = document.getElementById('b_name').value.trim();
+    const mobile = document.getElementById('b_mobile').value.trim();
+    const date = document.getElementById('b_date').value;
+    const persons = document.getElementById('b_persons').value;
+    const exp = document.getElementById('b_exp').value;
+    const msg = document.getElementById('b_msg').value.trim();
+    if (!name || !mobile || !date) { alert('Please fill in Name, Mobile and Date.'); return; }
+    const now = new Date().toLocaleString('en-IN', {dateStyle:'medium',timeStyle:'short'});
+    const text = `*New Booking Request* 🏁\n\n*Name:* ${name}\n*Mobile:* ${mobile}\n*Booking Date:* ${date}\n*Persons:* ${persons || 'Not specified'}\n*Experience:* ${exp || 'Not specified'}\n*Message:* ${msg || 'None'}\n\n*Submitted On:* ${now}`;
+    window.open('https://wa.me/918825042800?text=' + encodeURIComponent(text), '_blank');
+    document.getElementById('bookingForm').style.display = 'none';
+    document.getElementById('bookingSuccessMsg').classList.add('show');
+  }
+  function resetBooking() {
+    document.getElementById('bookingForm').style.display = 'block';
+    document.getElementById('bookingSuccessMsg').classList.remove('show');
+    ['b_name','b_mobile','b_date','b_msg'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('b_persons').value = '';
+    document.getElementById('b_exp').value = '';
+  }
+
+  /* ── SHOP CHECKOUT ── */
+  let currentProduct = {};
+  function openCheckout(name, price, icon, cat) {
+    currentProduct = {name, price, icon, cat};
+    document.getElementById('m_name').textContent = name;
+    document.getElementById('m_price').textContent = price;
+    document.getElementById('m_icon').textContent = icon;
+    document.getElementById('checkoutForm').style.display = 'block';
+    document.getElementById('checkoutSuccess').classList.remove('show');
+    document.getElementById('checkoutModal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    // Reset form
+    ['c_name','c_mobile','c_city','c_state','c_pin','c_landmark','c_address'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('c_screenshot').value = '';
+    document.getElementById('screenshotPreview').style.display = 'none';
+    document.getElementById('uploadBox').classList.remove('has-file');
+  }
+  function closeCheckout() {
+    document.getElementById('checkoutModal').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('checkoutModal').addEventListener('click', function(e) { if(e.target===this) closeCheckout(); });
+
+  function previewScreenshot(input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.getElementById('screenshotPreview');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        document.getElementById('uploadBox').classList.add('has-file');
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  function submitOrder() {
+    const name = document.getElementById('c_name').value.trim();
+    const mobile = document.getElementById('c_mobile').value.trim();
+    const city = document.getElementById('c_city').value.trim();
+    const state = document.getElementById('c_state').value.trim();
+    const pin = document.getElementById('c_pin').value.trim();
+    const address = document.getElementById('c_address').value.trim();
+    const screenshot = document.getElementById('c_screenshot').files[0];
+    if (!name||!mobile||!city||!state||!pin||!address) { alert('Please fill in all required customer details.'); return; }
+    if (!screenshot) { alert('Please upload your payment screenshot to confirm the order.'); return; }
+    const now = new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+    const text = `*New Shop Order* 🛒\n\n*Product:* ${currentProduct.name}\n*Price:* ${currentProduct.price}\n\n*Customer Details:*\n*Name:* ${name}\n*Mobile:* ${mobile}\n*Village/City:* ${city}\n*State:* ${state}\n*PIN Code:* ${pin}\n*Address:* ${address}\n\n*Payment Status:* ✅ Paid (Screenshot sent)\n\n*Order Time:* ${now}`;
+    window.open('https://wa.me/918825042800?text=' + encodeURIComponent(text), '_blank');
+    document.getElementById('checkoutForm').style.display = 'none';
+    document.getElementById('checkoutSuccess').classList.add('show');
+  }
+
+  /* ── QUICK MESSAGE ── */
+  function sendQuickMsg() {
+    const name = document.getElementById('qm_name').value.trim() || 'A visitor';
+    const msg = document.getElementById('qm_msg').value.trim();
+    if (!msg) { alert('Please enter a message.'); return; }
+    const text = `*Message from ${name}:*\n\n${msg}`;
+    window.open('https://wa.me/918825042800?text=' + encodeURIComponent(text), '_blank');
+    document.getElementById('qm_name').value = '';
+    document.getElementById('qm_msg').value = '';
+  }
+</script>
+</body>
+</html>
