@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent } from "react";
+import { useState, useEffect, useRef, FormEvent } from "react";
 import { useLocation } from "wouter";
 import {
   useGetStats,
@@ -70,6 +70,9 @@ function ShopFormFields({ form, onChange }: {
   form: ShopForm;
   onChange: (k: keyof ShopForm, v: string | boolean) => void;
 }) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+
   const inputStyle = {
     width: "100%", background: BG, border: `1px solid ${BORDER}`,
     color: FG, fontFamily: "'Inter',sans-serif", fontSize: 13,
@@ -80,6 +83,21 @@ function ShopFormFields({ form, onChange }: {
     letterSpacing: "0.18em", textTransform: "uppercase" as const,
     color: MUTED, marginBottom: 7,
   };
+
+  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) { alert("Sirf image files allowed hain."); return; }
+    if (file.size > 5 * 1024 * 1024) { alert("Image 5MB se chhoti honi chahiye."); return; }
+    setUploading(true);
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      onChange("imageUrl", ev.target?.result as string);
+      setUploading(false);
+    };
+    reader.readAsDataURL(file);
+  }
+
   return (
     <>
       <div style={{ marginBottom: 20 }}>
@@ -102,10 +120,64 @@ function ShopFormFields({ form, onChange }: {
           </select>
         </div>
       </div>
+
+      {/* Image upload section */}
       <div style={{ marginBottom: 20 }}>
-        <label style={labelStyle}>Image URL</label>
-        <input style={inputStyle} value={form.imageUrl} placeholder="https://..." onChange={e => onChange("imageUrl", e.target.value)} />
+        <label style={labelStyle}>Product Image</label>
+        {/* Preview */}
+        {form.imageUrl && (
+          <div style={{ marginBottom: 10, position: "relative", display: "inline-block" }}>
+            <img
+              src={form.imageUrl}
+              alt="Preview"
+              style={{ width: 100, height: 100, objectFit: "cover", border: `1px solid ${BORDER}`, display: "block" }}
+            />
+            <button
+              type="button"
+              onClick={() => { onChange("imageUrl", ""); if (fileInputRef.current) fileInputRef.current.value = ""; }}
+              style={{
+                position: "absolute", top: -8, right: -8, width: 20, height: 20,
+                background: RED, border: "none", color: "#fff", fontSize: 12,
+                cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                borderRadius: "50%", lineHeight: 1,
+              }}
+              title="Remove image"
+            >×</button>
+          </div>
+        )}
+        {/* Upload button */}
+        <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 8 }}>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            style={{ display: "none" }}
+            onChange={handleFileChange}
+          />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={uploading}
+            style={{
+              background: "transparent", border: `1px solid ${RED}`, color: RED,
+              fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase",
+              padding: "8px 16px", cursor: uploading ? "wait" : "pointer",
+              fontFamily: "'Inter',sans-serif", fontWeight: 600,
+            }}
+          >
+            {uploading ? "Loading..." : "📷 Device se Upload"}
+          </button>
+          <span style={{ color: MUTED, fontSize: 11 }}>ya</span>
+        </div>
+        {/* URL input */}
+        <input
+          style={inputStyle}
+          value={form.imageUrl.startsWith("data:") ? "" : form.imageUrl}
+          placeholder="Image URL paste karein (https://...)"
+          onChange={e => onChange("imageUrl", e.target.value)}
+        />
       </div>
+
       <div style={{ display: "flex", gap: 28 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <input type="checkbox" id="shop-instock" checked={form.inStock} onChange={e => onChange("inStock", e.target.checked)}
