@@ -345,7 +345,24 @@ export const GetThemeSettingsResponse = zod.object({
   "heroSliderImages": zod.string(),
   "contactEmail": zod.string(),
   "contactPhone": zod.string(),
-  "address": zod.string()
+  "address": zod.string(),
+  "heroDescription": zod.string(),
+  "heroBtnPrimary": zod.string(),
+  "heroBtnSecondary": zod.string(),
+  "statTracksValue": zod.string(),
+  "statTracksLabel": zod.string(),
+  "statOriginsValue": zod.string(),
+  "statOriginsLabel": zod.string(),
+  "statMembersValue": zod.string(),
+  "statMembersLabel": zod.string(),
+  "statYearsValue": zod.string(),
+  "statYearsLabel": zod.string(),
+  "brandStoryTitle": zod.string(),
+  "brandStoryPara1": zod.string(),
+  "brandStoryPara2": zod.string(),
+  "ctaTitle": zod.string(),
+  "ctaDescription": zod.string(),
+  "ctaBtnText": zod.string()
 })
 
 
@@ -360,7 +377,24 @@ export const UpdateThemeSettingsBody = zod.object({
   "heroSliderImages": zod.string().optional(),
   "contactEmail": zod.string().optional(),
   "contactPhone": zod.string().optional(),
-  "address": zod.string().optional()
+  "address": zod.string().optional(),
+  "heroDescription": zod.string().optional(),
+  "heroBtnPrimary": zod.string().optional(),
+  "heroBtnSecondary": zod.string().optional(),
+  "statTracksValue": zod.string().optional(),
+  "statTracksLabel": zod.string().optional(),
+  "statOriginsValue": zod.string().optional(),
+  "statOriginsLabel": zod.string().optional(),
+  "statMembersValue": zod.string().optional(),
+  "statMembersLabel": zod.string().optional(),
+  "statYearsValue": zod.string().optional(),
+  "statYearsLabel": zod.string().optional(),
+  "brandStoryTitle": zod.string().optional(),
+  "brandStoryPara1": zod.string().optional(),
+  "brandStoryPara2": zod.string().optional(),
+  "ctaTitle": zod.string().optional(),
+  "ctaDescription": zod.string().optional(),
+  "ctaBtnText": zod.string().optional()
 })
 
 export const UpdateThemeSettingsResponse = zod.object({
@@ -372,7 +406,24 @@ export const UpdateThemeSettingsResponse = zod.object({
   "heroSliderImages": zod.string(),
   "contactEmail": zod.string(),
   "contactPhone": zod.string(),
-  "address": zod.string()
+  "address": zod.string(),
+  "heroDescription": zod.string(),
+  "heroBtnPrimary": zod.string(),
+  "heroBtnSecondary": zod.string(),
+  "statTracksValue": zod.string(),
+  "statTracksLabel": zod.string(),
+  "statOriginsValue": zod.string(),
+  "statOriginsLabel": zod.string(),
+  "statMembersValue": zod.string(),
+  "statMembersLabel": zod.string(),
+  "statYearsValue": zod.string(),
+  "statYearsLabel": zod.string(),
+  "brandStoryTitle": zod.string(),
+  "brandStoryPara1": zod.string(),
+  "brandStoryPara2": zod.string(),
+  "ctaTitle": zod.string(),
+  "ctaDescription": zod.string(),
+  "ctaBtnText": zod.string()
 })
 
 

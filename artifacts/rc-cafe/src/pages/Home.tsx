@@ -73,6 +73,25 @@ export default function Home() {
   const siteName = theme?.siteName ?? "LA RC Hub & Cafe";
   const tagline = theme?.tagline ?? "Precision. Passion. Coffee.";
 
+  // Home page dynamic content
+  const heroDescription = theme?.heroDescription ?? "An exclusive sanctuary where high-performance RC motorsport meets artisanal coffee culture.";
+  const heroBtnPrimary = theme?.heroBtnPrimary ?? "Reserve Track Time";
+  const heroBtnSecondary = theme?.heroBtnSecondary ?? "Explore Experiences";
+  const statTracksValue = theme?.statTracksValue ?? "3";
+  const statTracksLabel = theme?.statTracksLabel ?? "Pro Tracks";
+  const statOriginsValue = theme?.statOriginsValue ?? "24";
+  const statOriginsLabel = theme?.statOriginsLabel ?? "Single Origins";
+  const statMembersValue = theme?.statMembersValue ?? "500";
+  const statMembersLabel = theme?.statMembersLabel ?? "Club Members";
+  const statYearsValue = theme?.statYearsValue ?? "3";
+  const statYearsLabel = theme?.statYearsLabel ?? "Years of Excellence";
+  const brandStoryTitle = theme?.brandStoryTitle ?? "The RC Track Café Experience";
+  const brandStoryPara1 = theme?.brandStoryPara1 ?? "Founded on a shared obsession for mechanical perfection and exceptional coffee, RC Track Café is Dubai's first venue to bridge the gap between high-end motorsport and artisanal café culture.";
+  const brandStoryPara2 = theme?.brandStoryPara2 ?? "Our tracks are meticulously designed for 1:10 and 1:28 scale racing, featuring telemetry timing systems and VIP pit areas. Meanwhile, our baristas pull espresso shots from rare single-origin beans, ensuring that whether you're behind the transmitter or a cup of coffee, you experience nothing but the best.";
+  const ctaTitle = theme?.ctaTitle ?? "Ready to Race?";
+  const ctaDescription = theme?.ctaDescription ?? "Secure your track time or VIP pit space in advance. Members enjoy priority booking and exclusive track configurations.";
+  const ctaBtnText = theme?.ctaBtnText ?? "Book Your Experience";
+
   const fadeIn = {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
@@ -126,25 +145,23 @@ export default function Home() {
             </motion.div>
 
             <span className="text-primary tracking-[0.3em] uppercase text-xs font-medium mb-6 block">
-              LA RC Hub &amp; Cafe
+              {siteName}
             </span>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-foreground mb-8 leading-tight tracking-tight">
-              Precision. <br />
-              <span className="text-muted-foreground italic">Passion.</span> <br />
-              Coffee.
+              {tagline}
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 font-light leading-relaxed">
-              An exclusive sanctuary where high-performance RC motorsport meets artisanal coffee culture.
+              {heroDescription}
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link href="/book">
                 <Button size="lg" className="rounded-none uppercase tracking-widest px-10 h-14 bg-primary text-primary-foreground hover:bg-primary/90 w-full sm:w-auto">
-                  Reserve Track Time
+                  {heroBtnPrimary}
                 </Button>
               </Link>
               <Link href="/services">
                 <Button variant="outline" size="lg" className="rounded-none uppercase tracking-widest px-10 h-14 border-primary text-primary hover:bg-primary/10 w-full sm:w-auto">
-                  Explore Experiences
+                  {heroBtnSecondary}
                 </Button>
               </Link>
             </div>
@@ -173,20 +190,20 @@ export default function Home() {
               className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x-0 md:divide-x divide-border"
             >
               <motion.div variants={fadeIn} className="flex flex-col items-center justify-center text-center px-4">
-                <span className="text-4xl md:text-5xl font-serif text-primary mb-2">{stats.totalTracks}</span>
-                <span className="text-xs tracking-widest uppercase text-muted-foreground">Pro Tracks</span>
+                <span className="text-4xl md:text-5xl font-serif text-primary mb-2">{statTracksValue}</span>
+                <span className="text-xs tracking-widest uppercase text-muted-foreground">{statTracksLabel}</span>
               </motion.div>
               <motion.div variants={fadeIn} className="flex flex-col items-center justify-center text-center px-4">
-                <span className="text-4xl md:text-5xl font-serif text-primary mb-2">{stats.coffeeVarieties}</span>
-                <span className="text-xs tracking-widest uppercase text-muted-foreground">Single Origins</span>
+                <span className="text-4xl md:text-5xl font-serif text-primary mb-2">{statOriginsValue}</span>
+                <span className="text-xs tracking-widest uppercase text-muted-foreground">{statOriginsLabel}</span>
               </motion.div>
               <motion.div variants={fadeIn} className="flex flex-col items-center justify-center text-center px-4">
-                <span className="text-4xl md:text-5xl font-serif text-primary mb-2">{stats.memberCount}+</span>
-                <span className="text-xs tracking-widest uppercase text-muted-foreground">Club Members</span>
+                <span className="text-4xl md:text-5xl font-serif text-primary mb-2">{statMembersValue}+</span>
+                <span className="text-xs tracking-widest uppercase text-muted-foreground">{statMembersLabel}</span>
               </motion.div>
               <motion.div variants={fadeIn} className="flex flex-col items-center justify-center text-center px-4">
-                <span className="text-4xl md:text-5xl font-serif text-primary mb-2">{stats.yearsOpen}</span>
-                <span className="text-xs tracking-widest uppercase text-muted-foreground">Years of Excellence</span>
+                <span className="text-4xl md:text-5xl font-serif text-primary mb-2">{statYearsValue}</span>
+                <span className="text-xs tracking-widest uppercase text-muted-foreground">{statYearsLabel}</span>
               </motion.div>
             </motion.div>
           ) : null}
@@ -203,12 +220,12 @@ export default function Home() {
               viewport={{ once: true }}
               variants={fadeIn}
             >
-              <h2 className="text-3xl md:text-4xl font-serif mb-8 text-foreground">The RC Track Café Experience</h2>
+              <h2 className="text-3xl md:text-4xl font-serif mb-8 text-foreground">{brandStoryTitle}</h2>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6 font-light">
-                Founded on a shared obsession for mechanical perfection and exceptional coffee, RC Track Café is Dubai's first venue to bridge the gap between high-end motorsport and artisanal café culture.
+                {brandStoryPara1}
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed font-light">
-                Our tracks are meticulously designed for 1:10 and 1:28 scale racing, featuring telemetry timing systems and VIP pit areas. Meanwhile, our baristas pull espresso shots from rare single-origin beans, ensuring that whether you're behind the transmitter or a cup of coffee, you experience nothing but the best.
+                {brandStoryPara2}
               </p>
             </motion.div>
           </div>
@@ -292,13 +309,13 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="max-w-2xl mx-auto"
           >
-            <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-8">Ready to Race?</h2>
+            <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-8">{ctaTitle}</h2>
             <p className="text-lg text-muted-foreground font-light mb-10">
-              Secure your track time or VIP pit space in advance. Members enjoy priority booking and exclusive track configurations.
+              {ctaDescription}
             </p>
             <Link href="/book">
               <Button size="lg" className="rounded-none uppercase tracking-widest px-12 h-14 bg-primary text-primary-foreground hover:bg-primary/90">
-                Book Your Experience
+                {ctaBtnText}
               </Button>
             </Link>
           </motion.div>

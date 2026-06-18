@@ -19,7 +19,7 @@ import {
   useUpdateThemeSettings,
 } from "@workspace/api-client-react";
 
-type Tab = "overview" | "bookings" | "messages" | "menu" | "shop" | "theme";
+type Tab = "overview" | "bookings" | "messages" | "menu" | "shop" | "theme" | "homepage";
 
 interface MenuForm {
   name: string;
@@ -448,6 +448,19 @@ export default function Admin() {
   });
   const [sliderEditor, setSliderEditor] = useState<Array<{ id: number; url: string; caption: string }>>([]);
   const [themeSaved, setThemeSaved] = useState(false);
+
+  // Home Page content form
+  const [homeForm, setHomeForm] = useState({
+    heroDescription: "", heroBtnPrimary: "", heroBtnSecondary: "",
+    statTracksValue: "", statTracksLabel: "",
+    statOriginsValue: "", statOriginsLabel: "",
+    statMembersValue: "", statMembersLabel: "",
+    statYearsValue: "", statYearsLabel: "",
+    brandStoryTitle: "", brandStoryPara1: "", brandStoryPara2: "",
+    ctaTitle: "", ctaDescription: "", ctaBtnText: "",
+  });
+  const [homeSaved, setHomeSaved] = useState(false);
+
   useEffect(() => {
     if (themeData) {
       setThemeForm({
@@ -456,6 +469,25 @@ export default function Admin() {
         heroSliderImages: themeData.heroSliderImages,
         contactEmail: themeData.contactEmail, contactPhone: themeData.contactPhone,
         address: themeData.address,
+      });
+      setHomeForm({
+        heroDescription: themeData.heroDescription,
+        heroBtnPrimary: themeData.heroBtnPrimary,
+        heroBtnSecondary: themeData.heroBtnSecondary,
+        statTracksValue: themeData.statTracksValue,
+        statTracksLabel: themeData.statTracksLabel,
+        statOriginsValue: themeData.statOriginsValue,
+        statOriginsLabel: themeData.statOriginsLabel,
+        statMembersValue: themeData.statMembersValue,
+        statMembersLabel: themeData.statMembersLabel,
+        statYearsValue: themeData.statYearsValue,
+        statYearsLabel: themeData.statYearsLabel,
+        brandStoryTitle: themeData.brandStoryTitle,
+        brandStoryPara1: themeData.brandStoryPara1,
+        brandStoryPara2: themeData.brandStoryPara2,
+        ctaTitle: themeData.ctaTitle,
+        ctaDescription: themeData.ctaDescription,
+        ctaBtnText: themeData.ctaBtnText,
       });
       try { setSliderEditor(JSON.parse(themeData.heroSliderImages)); } catch { setSliderEditor([]); }
     }
@@ -559,7 +591,7 @@ export default function Admin() {
         {/* Tabs */}
         <div style={{ background: CARD, borderBottom: `1px solid ${BORDER}`, overflowX: "auto" }}>
           <div style={{ maxWidth: 1320, margin: "0 auto", display: "flex" }}>
-            {(["overview", "bookings", "messages", "menu", "shop", "theme"] as Tab[]).map(t => (
+            {(["overview", "bookings", "messages", "menu", "shop", "theme", "homepage"] as Tab[]).map(t => (
               <button key={t} onClick={() => setTab(t)} style={{
                 padding: "15px 28px", fontSize: 11, letterSpacing: "0.18em",
                 textTransform: "uppercase", background: "none", border: "none",
@@ -573,6 +605,7 @@ export default function Admin() {
                  t === "menu"      ? `Menu${menuItems ? ` (${menuItems.length})` : ""}` :
                  t === "shop"      ? `Shop${shopProducts ? ` (${shopProducts.length})` : ""}` :
                  t === "theme"     ? "Theme" :
+                 t === "homepage"  ? "Home Page" :
                  "Overview"}
               </button>
             ))}
@@ -908,6 +941,116 @@ export default function Admin() {
                     }}>{updateTheme.isPending ? "Saving..." : "Save Settings"}</button>
                     {themeSaved && <span style={{ fontSize: 12, color: "#22c55e", fontWeight: 600 }}>✓ Saved successfully!</span>}
                   </div>
+                </form>
+              )}
+            </div>
+          )}
+
+          {/* ── HOME PAGE EDITOR ── */}
+          {tab === "homepage" && (
+            <div style={{ maxWidth: 760 }}>
+              <h3 style={{ fontFamily: "'Playfair Display',serif", fontSize: "1.4rem", color: FG, marginBottom: 8 }}>Home Page Content</h3>
+              <p style={{ fontSize: 12, color: MUTED, marginBottom: 32 }}>Edit every section of the public home page — changes appear live on the website.</p>
+
+              {themeLoading ? (
+                <div>{[...Array(8)].map((_, i) => <div key={i} className="sc" style={{ height: 48, marginBottom: 12 }} />)}</div>
+              ) : (
+                <form onSubmit={(e: FormEvent) => {
+                  e.preventDefault();
+                  updateTheme.mutate({ data: homeForm }, {
+                    onSuccess: () => { setHomeSaved(true); setTimeout(() => setHomeSaved(false), 3000); },
+                  });
+                }}>
+
+                  {/* HERO */}
+                  {(() => {
+                    const inp: React.CSSProperties = { width: "100%", background: BG, border: `1px solid ${BORDER}`, color: FG, fontFamily: "'Inter',sans-serif", fontSize: 13, padding: "11px 14px", outline: "none", boxSizing: "border-box" };
+                    const lbl: React.CSSProperties = { display: "block", fontSize: 10, fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase", color: MUTED, marginBottom: 7 };
+                    const sec: React.CSSProperties = { fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: RED, marginBottom: 20, marginTop: 32, paddingBottom: 10, borderBottom: `1px solid ${BORDER}` };
+                    return (
+                      <>
+                        {/* Hero */}
+                        <div style={sec}>🏁 Hero Section</div>
+                        <div style={{ marginBottom: 20 }}>
+                          <label style={lbl}>Hero Description</label>
+                          <textarea value={homeForm.heroDescription} onChange={e => setHomeForm(f => ({ ...f, heroDescription: e.target.value }))}
+                            rows={3} style={{ ...inp, resize: "none" }} />
+                        </div>
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
+                          <div>
+                            <label style={lbl}>Primary Button Text</label>
+                            <input value={homeForm.heroBtnPrimary} onChange={e => setHomeForm(f => ({ ...f, heroBtnPrimary: e.target.value }))} style={inp} />
+                          </div>
+                          <div>
+                            <label style={lbl}>Secondary Button Text</label>
+                            <input value={homeForm.heroBtnSecondary} onChange={e => setHomeForm(f => ({ ...f, heroBtnSecondary: e.target.value }))} style={inp} />
+                          </div>
+                        </div>
+
+                        {/* Stats */}
+                        <div style={sec}>📊 Stats Bar (4 Numbers)</div>
+                        {[
+                          { valKey: "statTracksValue", lblKey: "statTracksLabel", name: "Stat 1" },
+                          { valKey: "statOriginsValue", lblKey: "statOriginsLabel", name: "Stat 2" },
+                          { valKey: "statMembersValue", lblKey: "statMembersLabel", name: "Stat 3" },
+                          { valKey: "statYearsValue", lblKey: "statYearsLabel", name: "Stat 4" },
+                        ].map(stat => (
+                          <div key={stat.valKey} style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: 12, marginBottom: 14 }}>
+                            <div>
+                              <label style={lbl}>{stat.name} — Number</label>
+                              <input value={homeForm[stat.valKey as keyof typeof homeForm]} onChange={e => setHomeForm(f => ({ ...f, [stat.valKey]: e.target.value }))} style={inp} placeholder="e.g. 500" />
+                            </div>
+                            <div>
+                              <label style={lbl}>{stat.name} — Label</label>
+                              <input value={homeForm[stat.lblKey as keyof typeof homeForm]} onChange={e => setHomeForm(f => ({ ...f, [stat.lblKey]: e.target.value }))} style={inp} placeholder="e.g. Club Members" />
+                            </div>
+                          </div>
+                        ))}
+
+                        {/* Brand Story */}
+                        <div style={sec}>📖 Brand Story Section</div>
+                        <div style={{ marginBottom: 20 }}>
+                          <label style={lbl}>Section Title</label>
+                          <input value={homeForm.brandStoryTitle} onChange={e => setHomeForm(f => ({ ...f, brandStoryTitle: e.target.value }))} style={inp} />
+                        </div>
+                        <div style={{ marginBottom: 20 }}>
+                          <label style={lbl}>Paragraph 1</label>
+                          <textarea value={homeForm.brandStoryPara1} onChange={e => setHomeForm(f => ({ ...f, brandStoryPara1: e.target.value }))}
+                            rows={4} style={{ ...inp, resize: "none" }} />
+                        </div>
+                        <div style={{ marginBottom: 20 }}>
+                          <label style={lbl}>Paragraph 2</label>
+                          <textarea value={homeForm.brandStoryPara2} onChange={e => setHomeForm(f => ({ ...f, brandStoryPara2: e.target.value }))}
+                            rows={4} style={{ ...inp, resize: "none" }} />
+                        </div>
+
+                        {/* CTA */}
+                        <div style={sec}>🚀 Call-to-Action Section (Bottom)</div>
+                        <div style={{ marginBottom: 20 }}>
+                          <label style={lbl}>CTA Heading</label>
+                          <input value={homeForm.ctaTitle} onChange={e => setHomeForm(f => ({ ...f, ctaTitle: e.target.value }))} style={inp} />
+                        </div>
+                        <div style={{ marginBottom: 20 }}>
+                          <label style={lbl}>CTA Description</label>
+                          <textarea value={homeForm.ctaDescription} onChange={e => setHomeForm(f => ({ ...f, ctaDescription: e.target.value }))}
+                            rows={3} style={{ ...inp, resize: "none" }} />
+                        </div>
+                        <div style={{ marginBottom: 28 }}>
+                          <label style={lbl}>CTA Button Text</label>
+                          <input value={homeForm.ctaBtnText} onChange={e => setHomeForm(f => ({ ...f, ctaBtnText: e.target.value }))} style={inp} />
+                        </div>
+
+                        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                          <button type="submit" disabled={updateTheme.isPending} style={{
+                            background: RED, color: "#fff", border: "none", height: 48, padding: "0 40px",
+                            fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase",
+                            cursor: "pointer", fontFamily: "'Inter',sans-serif",
+                          }}>{updateTheme.isPending ? "Saving..." : "Save Home Page"}</button>
+                          {homeSaved && <span style={{ fontSize: 12, color: "#22c55e", fontWeight: 600 }}>✓ Saved! Home page updated.</span>}
+                        </div>
+                      </>
+                    );
+                  })()}
                 </form>
               )}
             </div>

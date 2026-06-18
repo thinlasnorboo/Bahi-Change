@@ -56,6 +56,27 @@ export const themeSettingsTable = pgTable("theme_settings", {
   contactEmail: text("contact_email").notNull().default("concierge@rctrackcafe.com"),
   contactPhone: text("contact_phone").notNull().default("+971 4 123 4567"),
   address: text("address").notNull().default("Dubai Autodrome Circuit, Motor City, Dubai, UAE"),
+  // Hero section
+  heroDescription: text("hero_description").notNull().default("An exclusive sanctuary where high-performance RC motorsport meets artisanal coffee culture."),
+  heroBtnPrimary: text("hero_btn_primary").notNull().default("Reserve Track Time"),
+  heroBtnSecondary: text("hero_btn_secondary").notNull().default("Explore Experiences"),
+  // Stats bar
+  statTracksValue: text("stat_tracks_value").notNull().default("3"),
+  statTracksLabel: text("stat_tracks_label").notNull().default("Pro Tracks"),
+  statOriginsValue: text("stat_origins_value").notNull().default("24"),
+  statOriginsLabel: text("stat_origins_label").notNull().default("Single Origins"),
+  statMembersValue: text("stat_members_value").notNull().default("500"),
+  statMembersLabel: text("stat_members_label").notNull().default("Club Members"),
+  statYearsValue: text("stat_years_value").notNull().default("3"),
+  statYearsLabel: text("stat_years_label").notNull().default("Years of Excellence"),
+  // Brand story section
+  brandStoryTitle: text("brand_story_title").notNull().default("The RC Track Café Experience"),
+  brandStoryPara1: text("brand_story_para1").notNull().default("Founded on a shared obsession for mechanical perfection and exceptional coffee, RC Track Café is Dubai's first venue to bridge the gap between high-end motorsport and artisanal café culture."),
+  brandStoryPara2: text("brand_story_para2").notNull().default("Our tracks are meticulously designed for 1:10 and 1:28 scale racing, featuring telemetry timing systems and VIP pit areas. Meanwhile, our baristas pull espresso shots from rare single-origin beans, ensuring that whether you're behind the transmitter or a cup of coffee, you experience nothing but the best."),
+  // CTA section
+  ctaTitle: text("cta_title").notNull().default("Ready to Race?"),
+  ctaDescription: text("cta_description").notNull().default("Secure your track time or VIP pit space in advance. Members enjoy priority booking and exclusive track configurations."),
+  ctaBtnText: text("cta_btn_text").notNull().default("Book Your Experience"),
 });
 
 export type Booking = typeof bookingsTable.$inferSelect;

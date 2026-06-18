@@ -567,26 +567,60 @@ components:
 
     ThemeSettings:
       type: object
-      required: [id, siteName, tagline, primaryColor, logoUrl, heroSliderImages, contactEmail, contactPhone, address]
+      required: [id, siteName, tagline, primaryColor, logoUrl, heroSliderImages, contactEmail, contactPhone, address, heroDescription, heroBtnPrimary, heroBtnSecondary, statTracksValue, statTracksLabel, statOriginsValue, statOriginsLabel, statMembersValue, statMembersLabel, statYearsValue, statYearsLabel, brandStoryTitle, brandStoryPara1, brandStoryPara2, ctaTitle, ctaDescription, ctaBtnText]
       properties:
-        id:               { type: integer }
-        siteName:         { type: string }
-        tagline:          { type: string }
-        primaryColor:     { type: string }
-        logoUrl:          { type: string }
-        heroSliderImages: { type: string }
-        contactEmail:     { type: string }
-        contactPhone:     { type: string }
-        address:          { type: string }
+        id:                 { type: integer }
+        siteName:           { type: string }
+        tagline:            { type: string }
+        primaryColor:       { type: string }
+        logoUrl:            { type: string }
+        heroSliderImages:   { type: string }
+        contactEmail:       { type: string }
+        contactPhone:       { type: string }
+        address:            { type: string }
+        heroDescription:    { type: string }
+        heroBtnPrimary:     { type: string }
+        heroBtnSecondary:   { type: string }
+        statTracksValue:    { type: string }
+        statTracksLabel:    { type: string }
+        statOriginsValue:   { type: string }
+        statOriginsLabel:   { type: string }
+        statMembersValue:   { type: string }
+        statMembersLabel:   { type: string }
+        statYearsValue:     { type: string }
+        statYearsLabel:     { type: string }
+        brandStoryTitle:    { type: string }
+        brandStoryPara1:    { type: string }
+        brandStoryPara2:    { type: string }
+        ctaTitle:           { type: string }
+        ctaDescription:     { type: string }
+        ctaBtnText:         { type: string }
 
     ThemeSettingsInput:
       type: object
       properties:
-        siteName:         { type: string }
-        tagline:          { type: string }
-        primaryColor:     { type: string }
-        logoUrl:          { type: string }
-        heroSliderImages: { type: string }
-        contactEmail:     { type: string }
-        contactPhone:     { type: string }
-        address:          { type: string }
+        siteName:           { type: string }
+        tagline:            { type: string }
+        primaryColor:       { type: string }
+        logoUrl:            { type: string }
+        heroSliderImages:   { type: string }
+        contactEmail:       { type: string }
+        contactPhone:       { type: string }
+        address:            { type: string }
+        heroDescription:    { type: string }
+        heroBtnPrimary:     { type: string }
+        heroBtnSecondary:   { type: string }
+        statTracksValue:    { type: string }
+        statTracksLabel:    { type: string }
+        statOriginsValue:   { type: string }
+        statOriginsLabel:   { type: string }
+        statMembersValue:   { type: string }
+        statMembersLabel:   { type: string }
+        statYearsValue:     { type: string }
+        statYearsLabel:     { type: string }
+        brandStoryTitle:    { type: string }
+        brandStoryPara1:    { type: string }
+        brandStoryPara2:    { type: string }
+        ctaTitle:           { type: string }
+        ctaDescription:     { type: string }
+        ctaBtnText:         { type: string }

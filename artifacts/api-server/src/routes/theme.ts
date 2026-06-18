@@ -24,6 +24,23 @@ async function ensureDefaultSettings() {
       contactEmail: "concierge@rctrackcafe.com",
       contactPhone: "+971 4 123 4567",
       address: "Dubai Autodrome Circuit, Motor City, Dubai, UAE",
+      heroDescription: "An exclusive sanctuary where high-performance RC motorsport meets artisanal coffee culture.",
+      heroBtnPrimary: "Reserve Track Time",
+      heroBtnSecondary: "Explore Experiences",
+      statTracksValue: "3",
+      statTracksLabel: "Pro Tracks",
+      statOriginsValue: "24",
+      statOriginsLabel: "Single Origins",
+      statMembersValue: "500",
+      statMembersLabel: "Club Members",
+      statYearsValue: "3",
+      statYearsLabel: "Years of Excellence",
+      brandStoryTitle: "The RC Track Café Experience",
+      brandStoryPara1: "Founded on a shared obsession for mechanical perfection and exceptional coffee, RC Track Café is Dubai's first venue to bridge the gap between high-end motorsport and artisanal café culture.",
+      brandStoryPara2: "Our tracks are meticulously designed for 1:10 and 1:28 scale racing, featuring telemetry timing systems and VIP pit areas. Meanwhile, our baristas pull espresso shots from rare single-origin beans, ensuring that whether you're behind the transmitter or a cup of coffee, you experience nothing but the best.",
+      ctaTitle: "Ready to Race?",
+      ctaDescription: "Secure your track time or VIP pit space in advance. Members enjoy priority booking and exclusive track configurations.",
+      ctaBtnText: "Book Your Experience",
     });
   }
 }

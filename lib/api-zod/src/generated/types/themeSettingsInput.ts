@@ -15,4 +15,21 @@ export interface ThemeSettingsInput {
   contactEmail?: string;
   contactPhone?: string;
   address?: string;
+  heroDescription?: string;
+  heroBtnPrimary?: string;
+  heroBtnSecondary?: string;
+  statTracksValue?: string;
+  statTracksLabel?: string;
+  statOriginsValue?: string;
+  statOriginsLabel?: string;
+  statMembersValue?: string;
+  statMembersLabel?: string;
+  statYearsValue?: string;
+  statYearsLabel?: string;
+  brandStoryTitle?: string;
+  brandStoryPara1?: string;
+  brandStoryPara2?: string;
+  ctaTitle?: string;
+  ctaDescription?: string;
+  ctaBtnText?: string;
 }
